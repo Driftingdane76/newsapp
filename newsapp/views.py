@@ -4,7 +4,7 @@ from django.shortcuts import render
 from newsapi import NewsApiClient
 
 def index(request):
-	newsapi = NewsApiClient(api_key = 'cdfb7cdd19604694a135548942692a90')
+	newsapi = NewsApiClient(api_key = os.getenv('NEWS_API_KEY', ''))
 	top = newsapi.get_top_headlines(sources = 'bbc-news')
 	
 	l = top['articles']
@@ -22,4 +22,4 @@ def index(request):
 		
 	mylist = zip(news, desc, link, img)
 	
-	return render(request, 'index.html', context = {"mylist":mylist})
+	return render(request, 'index.html', context = {'mylist':mylist})
